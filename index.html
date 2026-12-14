@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lemur Games — Tap Tap Billionaire</title>
-  <meta name="description" content="Lemur Games — Official home of Tap Tap Billionaire on Google Play. Tap cash stacks, hire 24/7 managers, collect a luxury empire, and go public in an IPO.">
+  <title>Lemur Games — MeadowBound &amp; Tap Tap Billionaire</title>
+  <meta name="description" content="Lemur Games — Indie Android game studio behind MeadowBound (handcrafted pixel-art fantasy RPG) and Tap Tap Billionaire (idle tycoon on Google Play).">
   <meta name="theme-color" content="#0b0e20">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lemur-games.github.io/">
-  <meta property="og:title" content="Lemur Games — Tap Tap Billionaire">
-  <meta property="og:description" content="Tap fast, hire 24/7 auto managers, collect a luxury empire, and launch your IPO on Google Play.">
-  <meta property="og:image" content="https://lemur-games.github.io/ttb-hero.webp">
+  <meta property="og:title" content="Lemur Games — MeadowBound &amp; Tap Tap Billionaire">
+  <meta property="og:description" content="Indie Android game studio crafting handcrafted pixel-art adventures like MeadowBound and fast-paced tycoons like Tap Tap Billionaire.">
+  <meta property="og:image" content="https://lemur-games.github.io/mb-hero.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lemur Games — Tap Tap Billionaire">
-  <meta name="twitter:description" content="Tap fast, hire 24/7 auto managers, collect a luxury empire, and launch your IPO on Google Play.">
-  <meta name="twitter:image" content="https://lemur-games.github.io/ttb-hero.webp">
+  <meta name="twitter:title" content="Lemur Games — MeadowBound &amp; Tap Tap Billionaire">
+  <meta name="twitter:description" content="Explore MeadowBound, our offline pixel-art fantasy RPG, and Tap Tap Billionaire on Google Play.">
+  <meta name="twitter:image" content="https://lemur-games.github.io/mb-hero.webp">
 
-  <link rel="icon" type="image/webp" href="ttb-icon.webp">
+  <link rel="icon" type="image/webp" href="lemur-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,20 +31,24 @@
       --bg-card-hover: #1d2552;
       --border-subtle: rgba(148, 163, 255, 0.16);
       --border-gold: rgba(251, 191, 36, 0.38);
+      --border-meadow: rgba(74, 222, 128, 0.36);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --gold: #fbbf24;
       --gold-strong: #f59e0b;
       --emerald: #22c55e;
+      --emerald-soft: #4ade80;
       --emerald-dark: #15803d;
       --cyan: #38bdf8;
       --violet: #8b5cf6;
+      --amber: #f59e0b;
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-pill: 999px;
       --shadow-card: 0 18px 45px rgba(3, 6, 20, 0.45);
-      --shadow-glow: 0 24px 70px rgba(251, 191, 36, 0.14);
+      --shadow-glow-gold: 0 24px 70px rgba(251, 191, 36, 0.14);
+      --shadow-glow-meadow: 0 24px 70px rgba(34, 197, 94, 0.15);
       --max-w: 1140px;
     }
 
@@ -55,6 +59,7 @@
     html {
       scroll-behavior: smooth;
       color-scheme: dark;
+      scrollbar-gutter: stable;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -63,13 +68,14 @@
 
     body {
       margin: 0;
-      min-height: 100dvh;
+      min-block-size: 100dvh;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       color: var(--text-primary);
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(ellipse 80% 55% at 85% 0%, rgba(139, 92, 246, 0.24), transparent 65%),
-        radial-gradient(ellipse 65% 45% at 10% 10%, rgba(251, 191, 36, 0.13), transparent 60%),
+        radial-gradient(ellipse 80% 50% at 88% 0%, rgba(139, 92, 246, 0.22), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 12% 8%, rgba(34, 197, 94, 0.14), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 50% 55%, rgba(251, 191, 36, 0.08), transparent 65%),
         radial-gradient(ellipse 60% 45% at 50% 100%, rgba(56, 189, 248, 0.12), transparent 65%);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -94,8 +100,8 @@
 
     .skip-link {
       position: absolute;
-      left: -999px;
-      top: 12px;
+      inset-inline-start: -999px;
+      inset-block-start: 12px;
       z-index: 1000;
       background: var(--gold);
       color: #090c1c;
@@ -103,21 +109,22 @@
       padding: 10px 16px;
       border-radius: 10px;
     }
+
     .skip-link:focus {
-      left: 12px;
+      inset-inline-start: 12px;
     }
 
     .container {
-      width: min(100% - 32px, var(--max-w));
+      inline-size: min(100% - 32px, var(--max-w));
       margin-inline: auto;
     }
 
     /* Header */
     .site-header {
       position: sticky;
-      top: 0;
+      inset-block-start: 0;
       z-index: 50;
-      background: rgba(9, 12, 28, 0.78);
+      background: rgba(9, 12, 28, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
@@ -139,8 +146,9 @@
     }
 
     .brand-logo {
-      width: 40px;
-      height: 44px;
+      display: block;
+      inline-size: 40px;
+      block-size: 44px;
       aspect-ratio: 178 / 197;
       object-fit: contain;
       filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.25));
@@ -186,7 +194,7 @@
       color: var(--text-primary);
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 820px) {
       .nav-links { display: none; }
     }
 
@@ -198,7 +206,7 @@
       gap: 10px;
       font-family: "Outfit", system-ui, sans-serif;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       padding: 12px 22px;
       border-radius: var(--radius-pill);
       border: 1px solid transparent;
@@ -225,6 +233,16 @@
       box-shadow: 0 14px 36px rgba(251, 191, 36, 0.42);
     }
 
+    .btn-meadow {
+      background: linear-gradient(135deg, #86efac 0%, #4ade80 48%, #22c55e 100%);
+      color: #062111;
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-meadow:hover {
+      box-shadow: 0 14px 36px rgba(34, 197, 94, 0.42);
+    }
+
     .btn-secondary {
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-primary);
@@ -241,24 +259,7 @@
       font-size: 0.88rem;
     }
 
-    /* Hero */
-    .hero {
-      padding-block: clamp(44px, 6vw, 84px) clamp(40px, 5vw, 72px);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
-      gap: clamp(28px, 4vw, 52px);
-      align-items: center;
-    }
-
-    @media (max-width: 920px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* Status Eyebrows & Pills */
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -268,40 +269,273 @@
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid var(--border-gold);
       color: var(--gold);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-block-end: 16px;
+    }
+
+    .eyebrow.meadow {
+      background: rgba(34, 197, 94, 0.13);
+      border-color: var(--border-meadow);
+      color: var(--emerald-soft);
+    }
+
+    .eyebrow.studio {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.34);
+      color: var(--cyan);
     }
 
     .eyebrow-dot {
-      width: 8px;
-      height: 8px;
+      inline-size: 8px;
+      block-size: 8px;
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 10px var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .eyebrow-dot.amber {
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .eyebrow-dot.cyan {
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Studio Hero & Two-Game Portfolio */
+    .studio-hero {
+      padding-block: clamp(36px, 5vw, 68px) clamp(32px, 4vw, 56px);
+    }
+
+    .studio-hero-head {
+      text-align: center;
+      max-inline-size: 740px;
+      margin-inline: auto;
+      margin-block-end: clamp(28px, 4vw, 44px);
     }
 
     .hero-title {
-      font-size: clamp(2.15rem, 1.45rem + 2.6vw, 3.75rem);
+      font-size: clamp(2.1rem, 1.45rem + 2.6vw, 3.65rem);
       font-weight: 900;
       line-height: 1.06;
-      margin-bottom: 18px;
+      margin-block-end: 16px;
     }
 
     .hero-title .accent {
+      background: linear-gradient(95deg, #86efac 0%, #fde047 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-title .accent-gold {
       background: linear-gradient(95deg, #fde047 0%, #fbbf24 55%, #38bdf8 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
+    .hero-title .accent-meadow {
+      background: linear-gradient(95deg, #86efac 0%, #4ade80 55%, #fde047 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     .hero-copy {
-      font-size: clamp(1rem, 0.94rem + 0.35vw, 1.14rem);
+      font-size: clamp(1rem, 0.94rem + 0.3vw, 1.12rem);
       color: var(--text-secondary);
-      max-width: 54ch;
-      margin: 0 0 26px;
+      max-inline-size: 58ch;
+      margin: 0 auto;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .game-overview-card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(23, 29, 64, 0.94), rgba(13, 18, 42, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .game-overview-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .game-overview-card.meadow {
+      border-color: rgba(74, 222, 128, 0.28);
+      box-shadow: var(--shadow-card), var(--shadow-glow-meadow);
+    }
+
+    .game-overview-card.meadow:hover {
+      border-color: rgba(74, 222, 128, 0.55);
+    }
+
+    .game-overview-card.tycoon {
+      border-color: rgba(251, 191, 36, 0.28);
+      box-shadow: var(--shadow-card), var(--shadow-glow-gold);
+    }
+
+    .game-overview-card.tycoon:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .overview-media {
+      position: relative;
+      border-radius: 15px;
+      overflow: clip;
+      background: #0d1229;
+      margin-block-end: 16px;
+    }
+
+    .overview-media img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .overview-badge {
+      position: absolute;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(9, 12, 28, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .overview-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 4px 8px 8px;
+    }
+
+    .overview-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-block-end: 12px;
+    }
+
+    .overview-icon {
+      display: block;
+      inline-size: 56px;
+      block-size: 56px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      flex-shrink: 0;
+    }
+
+    .overview-icon.pixel {
+      image-rendering: pixelated;
+    }
+
+    .overview-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.12;
+    }
+
+    .overview-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-block-start: 2px;
+    }
+
+    .overview-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0 0 18px;
+    }
+
+    .overview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 10px;
+      margin-block-start: auto;
+    }
+
+    /* Dedicated Game Sections */
+    .game-section {
+      padding-block: clamp(48px, 6vw, 84px);
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 72px;
+    }
+
+    .game-section.meadow-theme {
+      background:
+        radial-gradient(ellipse 65% 45% at 15% 15%, rgba(34, 197, 94, 0.10), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 85% 80%, rgba(251, 191, 36, 0.08), transparent 65%);
+    }
+
+    .game-section.tycoon-theme {
+      background:
+        radial-gradient(ellipse 65% 45% at 85% 15%, rgba(139, 92, 246, 0.12), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 15% 80%, rgba(251, 191, 36, 0.09), transparent 65%);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 4vw, 52px);
+      align-items: center;
+      margin-block-end: clamp(36px, 5vw, 56px);
+    }
+
+    @media (max-width: 920px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .showcase-title {
+      font-size: clamp(1.9rem, 1.35rem + 2vw, 3.05rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-block-end: 16px;
+    }
+
+    .showcase-copy {
+      font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.08rem);
+      color: var(--text-secondary);
+      max-inline-size: 54ch;
+      margin: 0 0 22px;
     }
 
     .game-chip {
@@ -312,14 +546,15 @@
       background: rgba(23, 29, 64, 0.85);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      margin-bottom: 24px;
+      margin-block-end: 22px;
     }
 
     .game-chip img {
-      width: 54px;
-      height: 54px;
+      display: block;
+      inline-size: 52px;
+      block-size: 52px;
       aspect-ratio: 1 / 1;
-      border-radius: 14px;
+      border-radius: 13px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
 
@@ -344,8 +579,9 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      flex-wrap: balance;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-block-end: 20px;
     }
 
     .trust-row {
@@ -368,38 +604,52 @@
       font-weight: 800;
     }
 
-    /* Hero Banner Card */
-    .hero-visual {
-      position: relative;
-    }
-
+    /* Visual Banner Frame */
     .hero-frame {
       position: relative;
       border-radius: var(--radius-lg);
       padding: 10px;
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.35), rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.32));
-      box-shadow: var(--shadow-card), var(--shadow-glow);
+      box-shadow: var(--shadow-card), var(--shadow-glow-gold);
+    }
+
+    .hero-frame.meadow {
+      background: linear-gradient(145deg, rgba(74, 222, 128, 0.42), rgba(251, 191, 36, 0.24), rgba(56, 189, 248, 0.28));
+      box-shadow: var(--shadow-card), var(--shadow-glow-meadow);
     }
 
     .hero-frame-inner {
       border-radius: 15px;
-      overflow: hidden;
+      overflow: clip;
       background: #141731;
     }
 
     .hero-banner {
       display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1024 / 500;
+      inline-size: 100%;
+      block-size: auto;
       object-fit: cover;
+    }
+
+    .hero-banner.ratio-ttb {
+      aspect-ratio: 1024 / 500;
+    }
+
+    .hero-banner.ratio-mb {
+      aspect-ratio: 1024 / 572;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 14px;
+      margin-block-start: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
     }
 
     .stat-pill {
@@ -414,12 +664,12 @@
       display: block;
       font-family: "Outfit", system-ui, sans-serif;
       font-weight: 800;
-      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+      font-size: clamp(1.02rem, 0.94rem + 0.45vw, 1.3rem);
       color: var(--gold);
       line-height: 1.15;
     }
 
-    .stat-val.green { color: #4ade80; }
+    .stat-val.green { color: var(--emerald-soft); }
     .stat-val.cyan { color: var(--cyan); }
 
     .stat-label {
@@ -427,40 +677,44 @@
       font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 600;
-      margin-top: 2px;
+      margin-block-start: 2px;
     }
 
-    /* Section Headings */
-    .section {
-      padding-block: clamp(44px, 6vw, 80px);
+    /* Subsection Headings */
+    .sub-block {
+      margin-block-start: clamp(32px, 4.5vw, 52px);
     }
 
     .section-head {
-      max-width: 660px;
-      margin-bottom: clamp(28px, 4vw, 44px);
+      max-inline-size: 660px;
+      margin-block-end: clamp(22px, 3vw, 32px);
     }
 
     .section-kicker {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--cyan);
-      margin-bottom: 8px;
+      margin-block-end: 6px;
       display: block;
     }
 
+    .section-kicker.meadow {
+      color: var(--emerald-soft);
+    }
+
     .section-title {
-      font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.55rem);
+      font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem);
       font-weight: 800;
-      line-height: 1.12;
-      margin-bottom: 10px;
+      line-height: 1.14;
+      margin-block-end: 8px;
     }
 
     .section-desc {
       color: var(--text-secondary);
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     /* Features Grid with Container Queries */
@@ -475,7 +729,7 @@
     }
 
     .feature-card {
-      height: 100%;
+      block-size: 100%;
       background: linear-gradient(180deg, rgba(23, 29, 64, 0.92), rgba(15, 20, 46, 0.95));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -489,6 +743,10 @@
       border-color: rgba(251, 191, 36, 0.42);
     }
 
+    .meadow-theme .feature-card:hover {
+      border-color: rgba(74, 222, 128, 0.46);
+    }
+
     @container (min-width: 340px) {
       .feature-card {
         display: grid;
@@ -499,12 +757,12 @@
     }
 
     .feature-icon {
-      width: 48px;
-      height: 48px;
+      inline-size: 48px;
+      block-size: 48px;
       border-radius: 14px;
       display: grid;
       place-items: center;
-      margin-bottom: 14px;
+      margin-block-end: 14px;
       font-size: 1.35rem;
       background: rgba(251, 191, 36, 0.14);
       border: 1px solid rgba(251, 191, 36, 0.3);
@@ -525,23 +783,36 @@
       border-color: rgba(139, 92, 246, 0.35);
     }
 
-    .feature-card h3 {
-      font-size: 1.15rem;
+    .feature-card h3,
+    .feature-card h4 {
+      font-size: 1.12rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-block-end: 6px;
     }
 
     .feature-card p {
       margin: 0;
       color: var(--text-secondary);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
-    /* Screenshots Gallery */
-    .shots-grid {
+    /* Screenshots Galleries */
+    .shots-grid-portrait {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
+    }
+
+    .shots-grid-landscape {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .shots-grid-landscape {
+        grid-template-columns: 1fr;
+      }
     }
 
     .shot-card {
@@ -566,18 +837,31 @@
       box-shadow: 0 22px 50px rgba(3, 6, 20, 0.65), 0 0 24px rgba(251, 191, 36, 0.14);
     }
 
+    .meadow-theme .shot-card:hover {
+      border-color: var(--border-meadow);
+      box-shadow: 0 22px 50px rgba(3, 6, 20, 0.65), 0 0 24px rgba(34, 197, 94, 0.16);
+    }
+
     .shot-img-wrap {
+      display: block;
       border-radius: 14px;
-      overflow: hidden;
+      overflow: clip;
       background: #0d1229;
     }
 
     .shot-card img {
       display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 16;
+      inline-size: 100%;
+      block-size: auto;
       object-fit: cover;
+    }
+
+    .shot-card.portrait img {
+      aspect-ratio: 9 / 16;
+    }
+
+    .shot-card.landscape img {
+      aspect-ratio: 16 / 9;
     }
 
     .shot-caption {
@@ -601,6 +885,12 @@
       background: rgba(56, 189, 248, 0.12);
       padding: 3px 9px;
       border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .meadow-theme .shot-zoom {
+      color: var(--emerald-soft);
+      background: rgba(34, 197, 94, 0.14);
     }
 
     /* Scroll-driven decorative reveal (progressive enhancement) */
@@ -609,7 +899,7 @@
         @keyframes card-reveal {
           from {
             opacity: 0;
-            transform: translateY(22px) scale(0.98);
+            transform: translateY(20px) scale(0.985);
           }
           to {
             opacity: 1;
@@ -620,12 +910,18 @@
         .reveal-on-scroll {
           animation: card-reveal auto linear both;
           animation-timeline: view();
-          animation-range: entry 0% entry 35%;
+          animation-range: entry 0% entry 32%;
         }
       }
     }
 
     /* Studio & Contact Panel */
+    .section {
+      padding-block: clamp(44px, 6vw, 76px);
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 72px;
+    }
+
     .studio-panel {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -647,8 +943,8 @@
     }
 
     .studio-logo-badge {
-      width: 108px;
-      height: 108px;
+      inline-size: 108px;
+      block-size: 108px;
       border-radius: 24px;
       background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.9));
       border: 1px solid rgba(56, 189, 248, 0.3);
@@ -658,28 +954,29 @@
     }
 
     .studio-logo-badge img {
-      width: 78px;
-      height: 86px;
+      display: block;
+      inline-size: 78px;
+      block-size: 86px;
       aspect-ratio: 178 / 197;
       object-fit: contain;
     }
 
     .studio-copy h2 {
       font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
-      margin-bottom: 8px;
+      margin-block-end: 8px;
     }
 
     .studio-copy p {
       margin: 0;
       color: var(--text-secondary);
-      max-width: 58ch;
+      max-inline-size: 58ch;
     }
 
     .studio-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      min-width: 210px;
+      min-inline-size: 220px;
     }
 
     /* Footer */
@@ -701,7 +998,7 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 18px;
     }
 
     .footer-links a:hover {
@@ -710,19 +1007,25 @@
 
     /* Native Modal Lightbox Dialog */
     dialog.lightbox {
-      width: min(92vw, 460px);
-      max-height: 92dvh;
+      inline-size: min(92vw, 460px);
+      max-block-size: 92dvh;
       padding: 14px;
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
       color: var(--text-primary);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
       overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    dialog.lightbox[data-aspect="landscape"] {
+      inline-size: min(94vw, 920px);
+      border-color: var(--border-meadow);
     }
 
     dialog.lightbox::backdrop {
-      background: rgba(5, 8, 22, 0.78);
+      background: rgba(5, 8, 22, 0.8);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
@@ -732,7 +1035,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-block-end: 10px;
     }
 
     .lightbox-title {
@@ -758,19 +1061,35 @@
 
     .lightbox-img {
       display: block;
-      width: 100%;
-      height: auto;
+      inline-size: auto;
+      max-inline-size: 100%;
+      max-block-size: calc(92dvh - 136px);
+      block-size: auto;
+      margin-inline: auto;
       aspect-ratio: 9 / 16;
       border-radius: 14px;
-      object-fit: cover;
+      object-fit: contain;
       background: #090c1c;
+    }
+
+    dialog.lightbox[data-aspect="landscape"] .lightbox-img {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
     }
 
     .lightbox-nav {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
+      margin-block-start: 12px;
+    }
+
+    .lightbox-counter {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
   </style>
 </head>
@@ -789,195 +1108,461 @@
 
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#screenshots">Screenshots</a></li>
-          <li><a href="#studio">Studio &amp; Support</a></li>
-          <li><a href="https://sites.google.com/view/lemurgames/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#meadowbound">MeadowBound</a></li>
+          <li><a href="#tap-tap-billionaire">Tap Tap Billionaire</a></li>
+          <li><a href="#studio">Support</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.lemurgames.jumpboxdeluxe" target="_blank" rel="noopener noreferrer">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 12.1-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1-.2zm-3.1-3.1L4.6 19.1c.4.4 1.1.4 1.9 0l9.3-5.3-3.4-2.5zm0-2.6 3.4-2.5L6.5 1.9c-.8-.4-1.5-.4-1.9 0l7.8 6.8z"/></svg>
-        Google Play
-      </a>
+      <a class="btn btn-primary btn-sm" href="#games">Our Games</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero Section -->
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Live on Google Play
+    <!-- Studio Hero & Games Lineup -->
+    <section class="studio-hero" id="top">
+      <div class="container">
+        <div class="studio-hero-head">
+          <span class="eyebrow studio">
+            <span class="eyebrow-dot cyan" aria-hidden="true"></span>
+            Indie Android Game Studio
           </span>
-
           <h1 class="hero-title">
-            Tap Fast. Build an <span class="accent">Empire.</span> Go Public.
+            Handcrafted Worlds. <span class="accent">Instant Fun.</span>
           </h1>
-
           <p class="hero-copy">
-            Step into <strong>Tap Tap Billionaire</strong> — an addictive portrait idle tycoon built by Lemur Games. Stack virtual cash with 5x Fever Overdrive, hire managers for 24/7 offline automation, collect jets &amp; villas, and launch your IPO.
+            <strong>Lemur Games</strong> builds feel-good mobile games for Android — from cozy offline pixel-art RPG adventures in <strong>MeadowBound</strong> to snappy empire-building in <strong>Tap Tap Billionaire</strong>.
           </p>
-
-          <div class="game-chip">
-            <img src="ttb-icon.webp" alt="Tap Tap Billionaire app icon" width="256" height="256">
-            <div class="game-chip-meta">
-              <span class="game-chip-title">Tap Tap Billionaire</span>
-              <span class="game-chip-sub">Idle Tycoon • Portrait • Android</span>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.lemurgames.jumpboxdeluxe" target="_blank" rel="noopener noreferrer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 12.1-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1-.2zm-3.1-3.1L4.6 19.1c.4.4 1.1.4 1.9 0l9.3-5.3-3.4-2.5zm0-2.6 3.4-2.5L6.5 1.9c-.8-.4-1.5-.4-1.9 0l7.8 6.8z"/></svg>
-              Download on Google Play
-            </a>
-            <a class="btn btn-secondary" href="#screenshots">Explore Gameplay</a>
-          </div>
-
-          <div class="trust-row">
-            <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Free to Play</span>
-            <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Offline Earnings</span>
-            <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Virtual Currency Only</span>
-          </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-frame">
-            <div class="hero-frame-inner">
+        <div class="portfolio-grid" id="games" aria-label="Lemur Games catalog">
+          <!-- Card 1: MeadowBound -->
+          <article class="game-overview-card meadow">
+            <div class="overview-media">
               <img
-                class="hero-banner"
+                src="mb-hero.webp"
+                alt="MeadowBound pixel-art vista overlooking Fernhollow village, harbor, and distant mountains"
+                fetchpriority="high"
+                width="1024"
+                height="572"
+              >
+              <span class="overview-badge">
+                <span class="eyebrow-dot amber" aria-hidden="true"></span>
+                Closed Testing • Android
+              </span>
+            </div>
+
+            <div class="overview-body">
+              <div class="overview-head">
+                <img class="overview-icon pixel" src="mb-icon.webp" alt="MeadowBound app icon featuring Rowan" width="192" height="192">
+                <div>
+                  <h2 class="overview-title">MeadowBound</h2>
+                  <div class="overview-meta">Pixel-Art Fantasy RPG • Landscape • Offline</div>
+                </div>
+              </div>
+              <p class="overview-desc">
+                Wake up in the riverside village of Fernhollow, gather and craft tools, explore quarries and ancient ruins, and sail to Mossveil Island — offline with zero ads.
+              </p>
+              <div class="overview-actions">
+                <a class="btn btn-meadow btn-sm" href="#meadowbound">Explore MeadowBound</a>
+                <a class="btn btn-secondary btn-sm" href="mailto:andrioksmith@gmail.com?subject=MeadowBound%20Closed%20Testing">Join Closed Testing</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Tap Tap Billionaire -->
+          <article class="game-overview-card tycoon">
+            <div class="overview-media">
+              <img
                 src="ttb-hero.webp"
                 alt="Tap Tap Billionaire — Idle Tycoon Empire featuring cash stacks, diamond, private jet, and city skyline"
                 fetchpriority="high"
                 width="1024"
                 height="500"
               >
+              <span class="overview-badge">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Live on Google Play
+              </span>
+            </div>
+
+            <div class="overview-body">
+              <div class="overview-head">
+                <img class="overview-icon" src="ttb-icon.webp" alt="Tap Tap Billionaire app icon" width="256" height="256">
+                <div>
+                  <h2 class="overview-title">Tap Tap Billionaire</h2>
+                  <div class="overview-meta">Idle Tycoon • Portrait • Android</div>
+                </div>
+              </div>
+              <p class="overview-desc">
+                Stack virtual cash with 5x Fever Overdrive, hire managers for 24/7 offline automation, collect jets &amp; villas, and launch your IPO on Google Play.
+              </p>
+              <div class="overview-actions">
+                <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.lemurgames.jumpboxdeluxe" target="_blank" rel="noopener noreferrer">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 12.1-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1-.2zm-3.1-3.1L4.6 19.1c.4.4 1.1.4 1.9 0l9.3-5.3-3.4-2.5zm0-2.6 3.4-2.5L6.5 1.9c-.8-.4-1.5-.4-1.9 0l7.8 6.8z"/></svg>
+                  Google Play
+                </a>
+                <a class="btn btn-secondary btn-sm" href="#tap-tap-billionaire">Explore Game</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- GAME 1: MEADOWBOUND                                                   -->
+    <!-- ===================================================================== -->
+    <section class="game-section meadow-theme" id="meadowbound" aria-labelledby="mb-heading">
+      <div class="container">
+        <div class="showcase-grid">
+          <div>
+            <span class="eyebrow meadow">
+              <span class="eyebrow-dot amber" aria-hidden="true"></span>
+              Google Play Closed Testing
+            </span>
+
+            <h2 class="showcase-title" id="mb-heading">
+              Explore Fernhollow. Craft Your Path in <span class="accent-meadow">MeadowBound.</span>
+            </h2>
+
+            <p class="showcase-copy">
+              Step into the boots of <strong>Rowan</strong> in a handcrafted 2D pixel-art fantasy RPG. Meet villagers on daily schedules, gather resources and forge gear at the workbench, descend into iron-rich caves, sail out to Mossveil Island, and confront the Minotaur King in the Ancient Ruins.
+            </p>
+
+            <div class="game-chip">
+              <img class="overview-icon pixel" src="mb-icon.webp" alt="MeadowBound app icon" width="192" height="192" loading="lazy">
+              <div class="game-chip-meta">
+                <span class="game-chip-title">MeadowBound</span>
+                <span class="game-chip-sub">Pixel-Art Fantasy RPG • Landscape • Android</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-meadow" href="mailto:andrioksmith@gmail.com?subject=MeadowBound%20Closed%20Testing">
+                Request Closed Testing
+              </a>
+              <a class="btn btn-secondary" href="#mb-screenshots">View Screenshots</a>
+              <a class="btn btn-secondary" href="https://sites.google.com/view/meadowbound-game/home" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            </div>
+
+            <div class="trust-row">
+              <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Offline Single-Player</span>
+              <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> No Ads or Tracking</span>
+              <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Local Saves</span>
             </div>
           </div>
 
-          <div class="hero-stats" aria-label="Game highlights">
-            <div class="stat-pill">
-              <span class="stat-val">5x Fever</span>
-              <span class="stat-label">Tap Overdrive</span>
+          <div class="hero-visual">
+            <div class="hero-frame meadow">
+              <div class="hero-frame-inner">
+                <img
+                  class="hero-banner ratio-mb"
+                  src="mb-hero.webp"
+                  alt="Rowan overlooking Fernhollow village and harbor at dusk in MeadowBound"
+                  loading="lazy"
+                  width="1024"
+                  height="572"
+                >
+              </div>
             </div>
-            <div class="stat-pill">
-              <span class="stat-val green">24/7 Auto</span>
-              <span class="stat-label">Business Managers</span>
+
+            <div class="hero-stats" aria-label="MeadowBound highlights">
+              <div class="stat-pill">
+                <span class="stat-val green">Offline RPG</span>
+                <span class="stat-label">Zero Ads • Local Saves</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-val">23 Recipes</span>
+                <span class="stat-label">Tools, Gear &amp; Cooking</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-val cyan">28 Quests</span>
+                <span class="stat-label">Village, Caves &amp; Ruins</span>
+              </div>
             </div>
-            <div class="stat-pill">
-              <span class="stat-val cyan">+25% / Share</span>
-              <span class="stat-label">Permanent IPO Equity</span>
+          </div>
+        </div>
+
+        <!-- MeadowBound Core Features -->
+        <div class="sub-block">
+          <div class="section-head">
+            <span class="section-kicker meadow">Adventure Pillars</span>
+            <h3 class="section-title">A cozy valley with wild frontiers beyond every signpost</h3>
+            <p class="section-desc">Explore sunlit meadows, rocky quarries, lantern-lit caverns, and coastal islands at your own pace.</p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon green" aria-hidden="true">🌿</div>
+                <div>
+                  <h4>Fernhollow &amp; Beyond</h4>
+                  <p>Meet villagers who keep daily routines, follow wooden signposts through the Ancient Forest and Elder Grove, and row across the channel to Mossveil Island.</p>
+                </div>
+              </article>
             </div>
+
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon" aria-hidden="true">⚒️</div>
+                <div>
+                  <h4>Gather, Craft &amp; Cook</h4>
+                  <p>Forage wood, stone, berries, mushrooms, and iron ore. Craft axes, pickaxes, blades, armor, the Quarry Lantern Helm, and hearth dishes at the Workshop.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon cyan" aria-hidden="true">⛰️</div>
+                <div>
+                  <h4>Caves, Merchant &amp; Bosses</h4>
+                  <p>Mine iron veins in the Northern Quarry and underground caves, trade with the Travelling Merchant by day, and brave the Minotaur King in the Ancient Ruins.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon violet" aria-hidden="true">🗺️</div>
+                <div>
+                  <h4>Built for Mobile Play</h4>
+                  <p>Designed for landscape Android touch controls with an Adventure Journal, World Atlas, day/night cycle, and local offline saves — no account required.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- MeadowBound Screenshots -->
+        <div class="sub-block" id="mb-screenshots">
+          <div class="section-head">
+            <span class="section-kicker meadow">Live Gameplay Captures</span>
+            <h3 class="section-title">MeadowBound Screenshots</h3>
+            <p class="section-desc">Tap any capture from the current build to inspect it full-size.</p>
+          </div>
+
+          <div class="shots-grid-landscape">
+            <button type="button" class="shot-card landscape reveal-on-scroll" data-shot="mb-0" aria-label="View Fernhollow Village screenshot">
+              <span class="shot-img-wrap">
+                <img src="mb-shot-1.webp" alt="Fernhollow Village daytime exploration with Elder Bram, cottages, workbench, and live HUD" loading="lazy" width="960" height="540">
+              </span>
+              <span class="shot-caption">
+                <strong>Fernhollow Village</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
+
+            <button type="button" class="shot-card landscape reveal-on-scroll" data-shot="mb-1" aria-label="View Travelling Merchant Crossroads screenshot">
+              <span class="shot-img-wrap">
+                <img src="mb-shot-2.webp" alt="Travelling Merchant cart, wooden trail signpost, and wildflowers at the meadow crossroads" loading="lazy" width="960" height="540">
+              </span>
+              <span class="shot-caption">
+                <strong>Merchant Crossroads</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
+
+            <button type="button" class="shot-card landscape reveal-on-scroll" data-shot="mb-2" aria-label="View Northern Quarry and Mine screenshot">
+              <span class="shot-img-wrap">
+                <img src="mb-shot-3.webp" alt="Northern Quarry terraces, timber mine entrance, rails, ore minecart, and mineral veins" loading="lazy" width="960" height="540">
+              </span>
+              <span class="shot-caption">
+                <strong>Northern Quarry &amp; Mine</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
+
+            <button type="button" class="shot-card landscape reveal-on-scroll" data-shot="mb-3" aria-label="View Workshop Crafting screenshot">
+              <span class="shot-img-wrap">
+                <img src="mb-shot-4.webp" alt="Handcrafted parchment Workshop Crafting menu showing tools, weapons, survival gear, and alchemy recipes" loading="lazy" width="960" height="540">
+              </span>
+              <span class="shot-caption">
+                <strong>Workshop Crafting</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Features -->
-    <section class="section" id="features">
+    <!-- ===================================================================== -->
+    <!-- GAME 2: TAP TAP BILLIONAIRE                                           -->
+    <!-- ===================================================================== -->
+    <section class="game-section tycoon-theme" id="tap-tap-billionaire" aria-labelledby="ttb-heading">
       <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">Core Gameplay Loop</span>
-          <h2 class="section-title">Designed for quick taps and deep tycoon progression</h2>
-          <p class="section-desc">Start from a single Snack Cart and scale all the way to an automated billionaire portfolio.</p>
+        <div class="showcase-grid">
+          <div>
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Live on Google Play
+            </span>
+
+            <h2 class="showcase-title" id="ttb-heading">
+              Tap Fast. Build an <span class="accent-gold">Empire.</span> Go Public.
+            </h2>
+
+            <p class="showcase-copy">
+              Step into <strong>Tap Tap Billionaire</strong> — an addictive portrait idle tycoon built by Lemur Games. Stack virtual cash with 5x Fever Overdrive, hire managers for 24/7 offline automation, collect jets &amp; villas, and launch your IPO.
+            </p>
+
+            <div class="game-chip">
+              <img src="ttb-icon.webp" alt="Tap Tap Billionaire app icon" width="256" height="256" loading="lazy">
+              <div class="game-chip-meta">
+                <span class="game-chip-title">Tap Tap Billionaire</span>
+                <span class="game-chip-sub">Idle Tycoon • Portrait • Android</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.lemurgames.jumpboxdeluxe" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 12.1-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1-.2zm-3.1-3.1L4.6 19.1c.4.4 1.1.4 1.9 0l9.3-5.3-3.4-2.5zm0-2.6 3.4-2.5L6.5 1.9c-.8-.4-1.5-.4-1.9 0l7.8 6.8z"/></svg>
+                Download on Google Play
+              </a>
+              <a class="btn btn-secondary" href="#ttb-screenshots">View Screenshots</a>
+            </div>
+
+            <div class="trust-row">
+              <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Free to Play</span>
+              <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Offline Earnings</span>
+              <span class="trust-item"><span class="trust-check" aria-hidden="true">✓</span> Virtual Currency Only</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame">
+              <div class="hero-frame-inner">
+                <img
+                  class="hero-banner ratio-ttb"
+                  src="ttb-hero.webp"
+                  alt="Tap Tap Billionaire — Idle Tycoon Empire featuring cash stacks, diamond, private jet, and city skyline"
+                  loading="lazy"
+                  width="1024"
+                  height="500"
+                >
+              </div>
+            </div>
+
+            <div class="hero-stats" aria-label="Tap Tap Billionaire highlights">
+              <div class="stat-pill">
+                <span class="stat-val">5x Fever</span>
+                <span class="stat-label">Tap Overdrive</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-val green">24/7 Auto</span>
+                <span class="stat-label">Business Managers</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-val cyan">+25% / Share</span>
+                <span class="stat-label">Permanent IPO Equity</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="features-grid">
-          <div class="feature-wrap reveal-on-scroll">
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">⚡</div>
-              <div>
-                <h3>5x Fever Overdrive</h3>
-                <p>Chain rapid taps to ignite Fever streaks, trigger Turbo Tap multipliers, and claim daily rewards &amp; missions.</p>
-              </div>
-            </article>
+        <!-- Tap Tap Billionaire Core Features -->
+        <div class="sub-block">
+          <div class="section-head">
+            <span class="section-kicker">Core Gameplay Loop</span>
+            <h3 class="section-title">Designed for quick taps and deep tycoon progression</h3>
+            <p class="section-desc">Start from a single Snack Cart and scale all the way to an automated billionaire portfolio.</p>
           </div>
 
-          <div class="feature-wrap reveal-on-scroll">
-            <article class="feature-card">
-              <div class="feature-icon green" aria-hidden="true">🏢</div>
-              <div>
-                <h3>24/7 Auto Managers</h3>
-                <p>Open Snack Carts, Delivery Hubs, and City Towers. Hire managers to keep cash flowing automatically even while offline.</p>
-              </div>
-            </article>
-          </div>
+          <div class="features-grid">
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon" aria-hidden="true">⚡</div>
+                <div>
+                  <h4>5x Fever Overdrive</h4>
+                  <p>Chain rapid taps to ignite Fever streaks, trigger Turbo Tap multipliers, and claim daily rewards &amp; missions.</p>
+                </div>
+              </article>
+            </div>
 
-          <div class="feature-wrap reveal-on-scroll">
-            <article class="feature-card">
-              <div class="feature-icon cyan" aria-hidden="true">💎</div>
-              <div>
-                <h3>Luxury Empire Assets</h3>
-                <p>Collect Supercars, an Auto-Tap Drone, Seaside Villas, and Executive Jets for permanent tap, profit, and offline boosts.</p>
-              </div>
-            </article>
-          </div>
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon green" aria-hidden="true">🏢</div>
+                <div>
+                  <h4>24/7 Auto Managers</h4>
+                  <p>Open Snack Carts, Delivery Hubs, and City Towers. Hire managers to keep cash flowing automatically even while offline.</p>
+                </div>
+              </article>
+            </div>
 
-          <div class="feature-wrap reveal-on-scroll">
-            <article class="feature-card">
-              <div class="feature-icon violet" aria-hidden="true">🏦</div>
-              <div>
-                <h3>Reserve Vault &amp; IPO</h3>
-                <p>Compound +1.5%/min interest in your Billionaire Reserve card, then go public to claim permanent +25% equity per share.</p>
-              </div>
-            </article>
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon cyan" aria-hidden="true">💎</div>
+                <div>
+                  <h4>Luxury Empire Assets</h4>
+                  <p>Collect Supercars, an Auto-Tap Drone, Seaside Villas, and Executive Jets for permanent tap, profit, and offline boosts.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="feature-wrap reveal-on-scroll">
+              <article class="feature-card">
+                <div class="feature-icon violet" aria-hidden="true">🏦</div>
+                <div>
+                  <h4>Reserve Vault &amp; IPO</h4>
+                  <p>Compound +1.5%/min interest in your Billionaire Reserve card, then go public to claim permanent +25% equity per share.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Gameplay Screenshots -->
-    <section class="section" id="screenshots">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">Inside the Game</span>
-          <h2 class="section-title">Gameplay Screenshots</h2>
-          <p class="section-desc">Tap any screen to inspect it full-size.</p>
-        </div>
+        <!-- Tap Tap Billionaire Screenshots -->
+        <div class="sub-block" id="ttb-screenshots">
+          <div class="section-head">
+            <span class="section-kicker">Inside the Game</span>
+            <h3 class="section-title">Tap Tap Billionaire Screenshots</h3>
+            <p class="section-desc">Tap any screen to inspect it full-size.</p>
+          </div>
 
-        <div class="shots-grid">
-          <button type="button" class="shot-card reveal-on-scroll" data-shot="0" aria-label="View Tap to Earn Billions screenshot">
-            <span class="shot-img-wrap">
-              <img src="shot-1.webp" alt="Tap to Earn Billions — 5x Fever Overdrive, Daily Gifts and 2x Boosts" loading="lazy" width="540" height="960">
-            </span>
-            <span class="shot-caption">
-              <strong>Tap &amp; Overdrive</strong>
-              <span class="shot-zoom">Expand</span>
-            </span>
-          </button>
+          <div class="shots-grid-portrait">
+            <button type="button" class="shot-card portrait reveal-on-scroll" data-shot="ttb-0" aria-label="View Tap to Earn Billions screenshot">
+              <span class="shot-img-wrap">
+                <img src="shot-1.webp" alt="Tap to Earn Billions — 5x Fever Overdrive, Daily Gifts and 2x Boosts" loading="lazy" width="540" height="960">
+              </span>
+              <span class="shot-caption">
+                <strong>Tap &amp; Overdrive</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
 
-          <button type="button" class="shot-card reveal-on-scroll" data-shot="1" aria-label="View Hire Managers 24/7 screenshot">
-            <span class="shot-img-wrap">
-              <img src="shot-2.webp" alt="Hire Managers for 24/7 Auto — Business cycles and offline earnings" loading="lazy" width="540" height="960">
-            </span>
-            <span class="shot-caption">
-              <strong>24/7 Businesses</strong>
-              <span class="shot-zoom">Expand</span>
-            </span>
-          </button>
+            <button type="button" class="shot-card portrait reveal-on-scroll" data-shot="ttb-1" aria-label="View Hire Managers 24/7 screenshot">
+              <span class="shot-img-wrap">
+                <img src="shot-2.webp" alt="Hire Managers for 24/7 Auto — Business cycles and offline earnings" loading="lazy" width="540" height="960">
+              </span>
+              <span class="shot-caption">
+                <strong>24/7 Businesses</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
 
-          <button type="button" class="shot-card reveal-on-scroll" data-shot="2" aria-label="View Collect Your Luxury Empire screenshot">
-            <span class="shot-img-wrap">
-              <img src="shot-3.webp" alt="Collect Your Luxury Empire — Auto-Tap Drone, Supercars, Jets and Islands" loading="lazy" width="540" height="960">
-            </span>
-            <span class="shot-caption">
-              <strong>Luxury Empire</strong>
-              <span class="shot-zoom">Expand</span>
-            </span>
-          </button>
+            <button type="button" class="shot-card portrait reveal-on-scroll" data-shot="ttb-2" aria-label="View Collect Your Luxury Empire screenshot">
+              <span class="shot-img-wrap">
+                <img src="shot-3.webp" alt="Collect Your Luxury Empire — Auto-Tap Drone, Supercars, Jets and Islands" loading="lazy" width="540" height="960">
+              </span>
+              <span class="shot-caption">
+                <strong>Luxury Empire</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
 
-          <button type="button" class="shot-card reveal-on-scroll" data-shot="3" aria-label="View Grow Vault and Launch IPO screenshot">
-            <span class="shot-img-wrap">
-              <img src="shot-4.webp" alt="Grow Vault and Launch IPO — Compound 1.5% per minute yield and permanent equity" loading="lazy" width="540" height="960">
-            </span>
-            <span class="shot-caption">
-              <strong>Vault &amp; IPO</strong>
-              <span class="shot-zoom">Expand</span>
-            </span>
-          </button>
+            <button type="button" class="shot-card portrait reveal-on-scroll" data-shot="ttb-3" aria-label="View Grow Vault and Launch IPO screenshot">
+              <span class="shot-img-wrap">
+                <img src="shot-4.webp" alt="Grow Vault and Launch IPO — Compound 1.5% per minute yield and permanent equity" loading="lazy" width="540" height="960">
+              </span>
+              <span class="shot-caption">
+                <strong>Vault &amp; IPO</strong>
+                <span class="shot-zoom">Expand</span>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -993,13 +1578,14 @@
           <div class="studio-copy">
             <h2>Built by Lemur Games</h2>
             <p>
-              We craft snappy, feel-good mobile games designed for instant fun on Android. Have feedback, bug reports, or support questions about <strong>Tap Tap Billionaire</strong>? Reach out anytime — we read every message.
+              We craft snappy, feel-good mobile games designed for instant fun on Android. Have feedback, closed-testing requests, or support questions about <strong>MeadowBound</strong> or <strong>Tap Tap Billionaire</strong>? Reach out anytime — we read every message.
             </p>
           </div>
 
           <div class="studio-actions">
-            <a class="btn btn-primary" href="mailto:andrioksmith@gmail.com?subject=Tap%20Tap%20Billionaire%20Support">Contact Support</a>
-            <a class="btn btn-secondary" href="https://sites.google.com/view/lemurgames/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            <a class="btn btn-primary" href="mailto:andrioksmith@gmail.com?subject=Lemur%20Games%20Support">Contact Support</a>
+            <a class="btn btn-secondary" href="https://sites.google.com/view/meadowbound-game/home" target="_blank" rel="noopener noreferrer">MeadowBound Privacy</a>
+            <a class="btn btn-secondary" href="https://sites.google.com/view/lemurgames/privacy-policy" target="_blank" rel="noopener noreferrer">Studio Privacy Policy</a>
           </div>
         </div>
       </div>
@@ -1010,7 +1596,9 @@
     <div class="container footer-row">
       <span>© 2026 Lemur Games. All rights reserved.</span>
       <div class="footer-links">
-        <a href="https://play.google.com/store/apps/details?id=com.lemurgames.jumpboxdeluxe" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="#meadowbound">MeadowBound</a>
+        <a href="https://play.google.com/store/apps/details?id=com.lemurgames.jumpboxdeluxe" target="_blank" rel="noopener noreferrer">Tap Tap Billionaire</a>
+        <a href="https://sites.google.com/view/meadowbound-game/home" target="_blank" rel="noopener noreferrer">MeadowBound Privacy</a>
         <a href="https://sites.google.com/view/lemurgames/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
         <a href="mailto:andrioksmith@gmail.com">andrioksmith@gmail.com</a>
         <a href="/app-ads.txt">app-ads.txt</a>
@@ -1019,50 +1607,89 @@
   </footer>
 
   <!-- Light-Dismiss Native Modal Lightbox -->
-  <dialog id="shotDialog" class="lightbox" closedby="any" aria-labelledby="lightboxTitle">
+  <dialog id="shotDialog" class="lightbox" closedby="any" data-aspect="landscape" aria-labelledby="lightboxTitle">
     <div class="lightbox-bar">
       <h2 id="lightboxTitle" class="lightbox-title">Screenshot Preview</h2>
       <form method="dialog">
         <button type="submit" class="lightbox-close" aria-label="Close preview">Close ✕</button>
       </form>
     </div>
-    <img id="lightboxImg" class="lightbox-img" src="shot-1.webp" alt="" fetchpriority="low" width="540" height="960">
+    <img id="lightboxImg" class="lightbox-img" src="mb-shot-1.webp" alt="" fetchpriority="low" width="960" height="540">
     <div class="lightbox-nav">
       <button type="button" class="btn btn-secondary btn-sm" id="prevShot">← Previous</button>
+      <span id="lightboxCounter" class="lightbox-counter" aria-live="polite">1 / 4</span>
       <button type="button" class="btn btn-secondary btn-sm" id="nextShot">Next →</button>
     </div>
   </dialog>
 
   <script>
-    const SHOTS = [
-      { src: "shot-1.webp", title: "Tap to Earn Billions — 5x Overdrive", alt: "Tap to Earn Billions gameplay screen" },
-      { src: "shot-2.webp", title: "Hire Managers for 24/7 Auto", alt: "Businesses and auto managers screen" },
-      { src: "shot-3.webp", title: "Collect Your Luxury Empire", alt: "Luxury Empire collection screen" },
-      { src: "shot-4.webp", title: "Grow Vault & Launch IPO", alt: "Billionaire Reserve Vault and IPO screen" }
-    ];
+    const GALLERIES = {
+      mb: {
+        aspect: "landscape",
+        width: 960,
+        height: 540,
+        shots: [
+          { src: "mb-shot-1.webp", title: "MeadowBound — Fernhollow Village", alt: "Fernhollow Village daytime exploration with villagers, cottages, and HUD" },
+          { src: "mb-shot-2.webp", title: "MeadowBound — Merchant Crossroads", alt: "Travelling Merchant cart, signpost, and meadow crossroads" },
+          { src: "mb-shot-3.webp", title: "MeadowBound — Northern Quarry & Mine", alt: "Northern Quarry mine entrance, rails, ore cart, and iron veins" },
+          { src: "mb-shot-4.webp", title: "MeadowBound — Workshop Crafting", alt: "Handcrafted parchment Workshop Crafting menu" }
+        ]
+      },
+      ttb: {
+        aspect: "portrait",
+        width: 540,
+        height: 960,
+        shots: [
+          { src: "shot-1.webp", title: "Tap to Earn Billions — 5x Overdrive", alt: "Tap to Earn Billions gameplay screen" },
+          { src: "shot-2.webp", title: "Hire Managers for 24/7 Auto", alt: "Businesses and auto managers screen" },
+          { src: "shot-3.webp", title: "Collect Your Luxury Empire", alt: "Luxury Empire collection screen" },
+          { src: "shot-4.webp", title: "Grow Vault & Launch IPO", alt: "Billionaire Reserve Vault and IPO screen" }
+        ]
+      }
+    };
 
     const dialog = document.getElementById("shotDialog");
     const imgEl = document.getElementById("lightboxImg");
     const titleEl = document.getElementById("lightboxTitle");
+    const counterEl = document.getElementById("lightboxCounter");
+    let currentGame = "mb";
     let currentIdx = 0;
 
-    function showShot(index) {
-      currentIdx = (index + SHOTS.length) % SHOTS.length;
-      const item = SHOTS[currentIdx];
+    function showShot(gameKey, index) {
+      const gallery = GALLERIES[gameKey];
+      if (!gallery) return;
+      currentGame = gameKey;
+      currentIdx = (index + gallery.shots.length) % gallery.shots.length;
+      const item = gallery.shots[currentIdx];
+      dialog.dataset.aspect = gallery.aspect;
+      imgEl.width = gallery.width;
+      imgEl.height = gallery.height;
       imgEl.src = item.src;
       imgEl.alt = item.alt;
       titleEl.textContent = item.title;
+      counterEl.textContent = `${currentIdx + 1} / ${gallery.shots.length}`;
     }
 
     document.querySelectorAll("[data-shot]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        showShot(Number(btn.dataset.shot));
+        const [gameKey, idxStr] = btn.dataset.shot.split("-");
+        showShot(gameKey, Number(idxStr));
         dialog.showModal();
       });
     });
 
-    document.getElementById("prevShot").addEventListener("click", () => showShot(currentIdx - 1));
-    document.getElementById("nextShot").addEventListener("click", () => showShot(currentIdx + 1));
+    document.getElementById("prevShot").addEventListener("click", () => showShot(currentGame, currentIdx - 1));
+    document.getElementById("nextShot").addEventListener("click", () => showShot(currentGame, currentIdx + 1));
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showShot(currentGame, currentIdx - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showShot(currentGame, currentIdx + 1);
+      }
+    });
 
     // Mandatory fallback for browsers without native <dialog closedby="any"> support
     if (!("closedBy" in HTMLDialogElement.prototype)) {
